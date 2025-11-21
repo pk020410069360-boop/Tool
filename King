@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ad Unit Management - Ek Prom Click</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #4a00e0, #8e2de2);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input[type="text"]:focus {
+            border-color: #6a11cb;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.2);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #4a00e0, #8e2de2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .preview-section {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            border-left: 5px solid #6a11cb;
+        }
+        
+        .preview-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #4a00e0;
+        }
+        
+        .ad-preview {
+            background-color: #e9e9e9;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 15px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+        
+        .instructions {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f0f7ff;
+            border-radius: 10px;
+            border-left: 5px solid #2575fc;
+        }
+        
+        .instructions h3 {
+            color: #2575fc;
+            margin-bottom: 15px;
+        }
+        
+        .instructions ol {
+            margin-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Ek Prom Click</h1>
+            <p class="subtitle">Ad Unit Integration Management</p>
+        </header>
+        
+        <div class="content">
+            <div class="form-group">
+                <label for="adUnitId">Ad Unit ID</label>
+                <input type="text" id="adUnitId" placeholder="Enter your Ad Unit ID (e.g., ca-app-pub-7688747053061440/2752092359)" value="ca-app-pub-7688747053061440/2752092359">
+            </div>
+            
+            <button class="btn" id="saveBtn">Save Ad Unit ID</button>
+            
+            <div class="success-message" id="successMessage">
+                Ad Unit ID saved successfully! Your ads will now display on the website.
+            </div>
+            
+            <div class="preview-section">
+                <h2 class="preview-title">Ad Preview</h2>
+                <p>This is how your ad might appear on your website:</p>
+                <div class="ad-preview" id="adPreview">
+                    Advertisement will appear here
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <h3>Instructions</h3>
+                <ol>
+                    <li>Enter your Ad Unit ID in the field above</li>
+                    <li>Click "Save Ad Unit ID" to apply the changes</li>
+                    <li>The ad will be displayed on your website as shown in the preview</li>
+                    <li>Make sure your Ad Unit ID is correctly formatted</li>
+                    <li>For multiple ads, you'll need to add additional Ad Unit IDs</li>
+                </ol>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Ek Prom Click &copy; 2023. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const adUnitIdInput = document.getElementById('adUnitId');
+            const saveBtn = document.getElementById('saveBtn');
+            const successMessage = document.getElementById('successMessage');
+            const adPreview = document.getElementById('adPreview');
+            
+            // Update preview when input changes
+            adUnitIdInput.addEventListener('input', function() {
+                if (adUnitIdInput.value.trim()) {
+                    adPreview.textContent = `Ad Unit: ${adUnitIdInput.value}`;
+                } else {
+                    adPreview.textContent = 'Advertisement will appear here';
+                }
+            });
+            
+            // Save button click handler
+            saveBtn.addEventListener('click', function() {
+                const adUnitId = adUnitIdInput.value.trim();
+                
+                if (!adUnitId) {
+                    alert('Please enter a valid Ad Unit ID');
+                    return;
+                }
+                
+                // Here you would typically send this to your server
+                // For this demo, we'll just show a success message
+                successMessage.style.display = 'block';
+                
+                // Hide success message after 5 seconds
+                setTimeout(function() {
+                    successMessage.style.display = 'none';
+                }, 5000);
+                
+                // Log to console (for demonstration)
+                console.log('Ad Unit ID saved:', adUnitId);
+            });
+            
+            // Initialize preview with default value
+            adPreview.textContent = `Ad Unit: ${adUnitIdInput.value}`;
+        });
+    </script>
+</body>
+</html>
