@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>चिकन रोटी गेम - पैसे कमाएं</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #ff6a00;
+            --secondary: #ff9a00;
+            --accent: #ffeb3b;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --success: #4caf50;
+            --danger: #f44336;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--accent);
+            font-size: 32px;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .balance {
+            background: rgba(0,0,0,0.3);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .balance i {
+            color: var(--success);
+        }
+        
+        .balance span {
+            color: var(--success);
+        }
+        
+        .btn {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            background: #388e3c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: var(--accent);
+            color: var(--dark);
+        }
+        
+        .btn-secondary:hover {
+            background: #fbc02d;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+        }
+        
+        .btn-danger:hover {
+            background: #d32f2f;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        .game-container {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .game-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 32px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .game-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .chicken-roti {
+            width: 200px;
+            height: 200px;
+            background: #ffcc80;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #5d4037;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            border: 5px solid #ffb74d;
+        }
+        
+        .chicken-roti:hover {
+            transform: scale(1.05);
+        }
+        
+        .chicken-roti:active {
+            transform: scale(0.95);
+        }
+        
+        .chicken-roti::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 60%, #ffb74d 100%);
+            border-radius: 50%;
+        }
+        
+        .chicken-roti.win {
+            animation: winAnimation 1s ease;
+        }
+        
+        .chicken-roti.lose {
+            animation: loseAnimation 1s ease;
+        }
+        
+        @keyframes winAnimation {
+            0% { transform: scale(1); background: #ffcc80; }
+            50% { transform: scale(1.2); background: var(--success); }
+            100% { transform: scale(1); background: #ffcc80; }
+        }
+        
+        @keyframes loseAnimation {
+            0% { transform: scale(1); background: #ffcc80; }
+            50% { transform: scale(0.8); background: var(--danger); }
+            100% { transform: scale(1); background: #ffcc80; }
+        }
+        
+        .game-controls {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .bet-amount {
+            background: rgba(0,0,0,0.3);
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .bet-amount input {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 18px;
+            width: 100px;
+            text-align: center;
+        }
+        
+        .game-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .stat-box {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-box h3 {
+            margin-bottom: 10px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .stat-box p {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .transactions {
+            margin-top: 40px;
+        }
+        
+        .transactions h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .transaction-list {
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            padding: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .transaction-amount.positive {
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .transaction-amount.negative {
+            color: var(--danger);
+            font-weight: bold;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.15);
+        }
+        
+        .feature-card i {
+            font-size: 40px;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 14px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .footer-links a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: var(--dark);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 2px solid var(--accent);
+        }
+        
+        .modal h2 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .game-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-drumstick-bite"></i>
+                चिकन<span>रोटी</span>गेम
+            </div>
+            <div class="user-info">
+                <div class="balance">
+                    <i class="fas fa-wallet"></i>
+                    बैलेंस: <span id="balanceAmount">₹500</span>
+                </div>
+                <button class="btn" id="depositBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    डिपॉजिट
+                </button>
+                <button class="btn btn-secondary" id="withdrawBtn">
+                    <i class="fas fa-money-bill-wave"></i>
+                    विथड्रॉ
+                </button>
+            </div>
+        </header>
+        
+        <section class="hero">
+            <h1>चिकन रोटी गेम में जीतें बड़े पैसे!</h1>
+            <p>बस ₹100 लगाएं, चिकन रोटी पर क्लिक करें और जीतें 2x से 10x तक का इनाम। आसान नियम, तुरंत जीत!</p>
+            <button class="btn" style="font-size: 20px; padding: 15px 30px;" id="startPlayingBtn">
+                <i class="fas fa-play-circle"></i>
+                अभी खेलें
+            </button>
+        </section>
+        
+        <section class="game-container">
+            <h2 class="game-title">
+                <i class="fas fa-gamepad"></i>
+                चिकन रोटी गेम
+            </h2>
+            <div class="game-area">
+                <div class="chicken-roti" id="chickenRoti">
+                    <i class="fas fa-drumstick-bite" style="font-size: 40px; margin-right: 10px;"></i>
+                    चिकन रोटी
+                </div>
+                
+                <div class="game-controls">
+                    <div class="bet-amount">
+                        <i class="fas fa-coins"></i>
+                        बेट राशि: 
+                        <input type="number" id="betAmount" value="100" min="100" max="1000">
+                    </div>
+                    <button class="btn" id="playBtn">
+                        <i class="fas fa-play"></i>
+                        खेलें (₹100)
+                    </button>
+                    <button class="btn btn-secondary" id="autoPlayBtn">
+                        <i class="fas fa-sync-alt"></i>
+                        ऑटो प्ले
+                    </button>
+                    <button class="btn btn-danger" id="resetBtn">
+                        <i class="fas fa-redo"></i>
+                        रीसेट
+                    </button>
+                </div>
+                
+                <div class="game-stats">
+                    <div class="stat-box">
+                        <h3><i class="fas fa-trophy"></i> आज की जीत</h3>
+                        <p id="todayWin">₹1,250</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3><i class="fas fa-chart-line"></i> कुल जीत</h3>
+                        <p id="totalWin">₹12,580</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3><i class="fas fa-percentage"></i> जीतने की दर</h3>
+                        <p id="winRate">65%</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3><i class="fas fa-gift"></i> बोनस</h3>
+                        <p id="bonusAmount">₹200</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="features">
+            <div class="feature-card">
+                <i class="fas fa-bolt"></i>
+                <h3>फास्ट पेमेंट</h3>
+                <p>जीतने पर तुरंत पैसे मिलते हैं, कोई इंतज़ार नहीं</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>सुरक्षित गेमिंग</h3>
+                <p>आपकी जानकारी और पैसे पूरी तरह सुरक्षित</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>हर डिवाइस पर</h3>
+                <p>मोबाइल, टैबलेट, डेस्कटॉप सभी पर चलता है</p>
+            </div>
+        </div>
+        
+        <section class="transactions">
+            <h2>
+                <i class="fas fa-history"></i>
+                ट्रांजैक्शन हिस्ट्री
+            </h2>
+            <div class="transaction-list" id="transactionList">
+                <!-- Transactions will be added here dynamically -->
+            </div>
+        </section>
+        
+        <footer>
+            <p>© 2023 चिकन रोटी गेम. सभी अधिकार सुरक्षित। 18+ उम्र के खिलाड़ी ही भाग लें। जुआ आदत बना सकता है, जिम्मेदारी से खेलें।</p>
+            <div class="footer-links">
+                <a href="#">नियम और शर्तें</a>
+                <a href="#">गोपनीयता नीति</a>
+                <a href="#">सहायता</a>
+                <a href="#">हमसे संपर्क करें</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Deposit Modal -->
+    <div class="modal" id="depositModal">
+        <div class="modal-content">
+            <h2><i class="fas fa-plus-circle"></i> पैसे जमा करें</h2>
+            <p>अपने गेम अकाउंट में पैसे जमा करें</p>
+            <div class="bet-amount" style="justify-content: center; margin: 20px 0;">
+                <input type="number" id="depositAmount" value="500" min="100" max="10000">
+            </div>
+            <div class="modal-buttons">
+                <button class="btn" id="confirmDeposit">
+                    <i class="fas fa-check"></i>
+                    जमा करें
+                </button>
+                <button class="btn btn-danger" id="cancelDeposit">
+                    <i class="fas fa-times"></i>
+                    रद्द करें
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Withdraw Modal -->
+    <div class="modal" id="withdrawModal">
+        <div class="modal-content">
+            <h2><i class="fas fa-money-bill-wave"></i> पैसे निकालें</h2>
+            <p>अपने गेम अकाउंट से पैसे निकालें</p>
+            <div class="bet-amount" style="justify-content: center; margin: 20px 0;">
+                <input type="number" id="withdrawAmount" value="100" min="100" max="5000">
+            </div>
+            <div class="modal-buttons">
+                <button class="btn" id="confirmWithdraw">
+                    <i class="fas fa-check"></i>
+                    निकालें
+                </button>
+                <button class="btn btn-danger" id="cancelWithdraw">
+                    <i class="fas fa-times"></i>
+                    रद्द करें
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Game Elements
+            const chickenRoti = document.getElementById('chickenRoti');
+            const playBtn = document.getElementById('playBtn');
+            const autoPlayBtn = document.getElementById('autoPlayBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const betAmountInput = document.getElementById('betAmount');
+            const transactionList = document.getElementById('transactionList');
+            const balanceElement = document.getElementById('balanceAmount');
+            const todayWinElement = document.getElementById('todayWin');
+            const totalWinElement = document.getElementById('totalWin');
+            const winRateElement = document.getElementById('winRate');
+            const bonusAmountElement = document.getElementById('bonusAmount');
+            
+            // Modal Elements
+            const depositModal = document.getElementById('depositModal');
+            const withdrawModal = document.getElementById('withdrawModal');
+            const depositBtn = document.getElementById('depositBtn');
+            const withdrawBtn = document.getElementById('withdrawBtn');
+            const confirmDeposit = document.getElementById('confirmDeposit');
+            const cancelDeposit = document.getElementById('cancelDeposit');
+            const confirmWithdraw = document.getElementById('confirmWithdraw');
+            const cancelWithdraw = document.getElementById('cancelWithdraw');
+            const depositAmountInput = document.getElementById('depositAmount');
+            const withdrawAmountInput = document.getElementById('withdrawAmount');
+            const startPlayingBtn = document.getElementById('startPlayingBtn');
+            
+            // Game State
+            let balance = 500;
+            let todayWin = 1250;
+            let totalWin = 12580;
+            let gamesPlayed = 0;
+            let 
